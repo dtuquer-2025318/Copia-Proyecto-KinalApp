@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista - KinalApp</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="main-container wide-container">
+    <h1>Gestión de Clientes</h1>
+
+    <div>
+        <form th:action="@{/cliente/lista}" method="get">
+            <label for="dpiBusqueda">Buscar por DPI:</label>
+            <input type="text" id="dpiBusqueda" name="dpiBusqueda" th:value="${dpiBusqueda}" placeholder="Ingrese DPI exacto">
+            <button type="submit" class="btn-nav">BUSCAR</button>
+            <a th:href="@{/cliente/lista}" class="btn-nav btn-fire">LIMPIAR</a>
+        </form>
+    </div>
+
+    <div th:if="${#lists.isEmpty(clientes) and dpiBusqueda != null}">
+        <p>No se encontró ningún cliente con el DPI: <strong th:text="${dpiBusqueda}"></strong></p>
+    </div>
+
+    <br>
+
+    <div class="actions-container">
+        <a th:href="@{/menu}" class="btn-nav">⬅ VOLVER</a>
+        <a th:href="@{/cliente/nuevo}" class="btn-nav btn-fire">➕ NUEVO</a>
+    </div>
+
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>DPI</th>
+            <th>Nombre</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${clientes}">
+            <td th:text="${c.DPICliente}"></td>
+            <td th:text="${c.nombreCliente + ' ' + c.apellidoCliente}"></td>
+            <td th:text="${c.estado == 1 ? 'Activo' : 'Inactivo'}"></td>
+            <td>
+                <div class="table-actions">
+                    <a th:href="@{/cliente/editar/{id}(id=${c.DPICliente})}"> Editar</a>
+                    <a th:href="@{/cliente/eliminar/{id}(id=${c.DPICliente})}"
+                       onclick="return confirm('¿Eliminar?')"> Eliminar</a>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
